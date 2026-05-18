@@ -1,0 +1,2 @@
+python3 stage_1_process.py
+python3 stage_2_process.py

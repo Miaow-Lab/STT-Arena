@@ -1,0 +1,39 @@
+### model
+model_name_or_path: model_path
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+deepspeed: examples/deepspeed/ds_z3_config.json
+
+### dataset (Note: mask history=True)
+dataset: sft_refine
+template: qwen3
+mask_history: True
+cutoff_len: 32768
+max_samples: 1000000000
+overwrite_cache: true
+save_only_model: true
+gradient_checkpointing: true
+preprocessing_num_workers: 16
+save_strategy: epoch
+save_total_limit: 1
+
+### output
+output_dir: saves/qwen3_4b_sft_refine
+logging_steps: 1
+overwrite_output_dir: true
+flash_attn: fa2
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 32
+learning_rate: 1.0e-5
+num_train_epochs: 3
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+ddp_timeout: 180000000
+
+report_to: none
