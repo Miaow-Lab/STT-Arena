@@ -166,5 +166,13 @@ For questions or feedback, please open a GitHub issue or contact [Tingfeng Hui](
 If you find this work helpful, please cite our paper:
 
 ```bibtex
-xxx
+@misc{hui2026sttarenarealisticenvironmenttoolusing,
+      title={STT-Arena: A More Realistic Environment for Tool-Using with Spatio-Temporal Dynamics}, 
+      author={Tingfeng Hui and Hao Xu and Pengyu Zhu and Hongsheng Xin and Kun Zhan and Sen Su and Chunxiao Liu and Ning Miao},
+      year={2026},
+      eprint={2605.18548},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2605.18548}, 
+}
 ```
