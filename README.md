@@ -2,7 +2,7 @@
 
 # STT-Arena: A More Realistic Environment for <br> Tool-Using with Spatio-Temporal Dynamics
 
-[![Paper](https://img.shields.io/badge/arXiv-A82F27?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/XXXX.XXXXX)
+[![Paper](https://img.shields.io/badge/arXiv-A82F27?style=for-the-badge&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2605.18548)
 [![Dataset](https://img.shields.io/badge/Datasets-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/datasets/Miaow-Lab/STT-Arena)
 [![Weights-SFT](https://img.shields.io/badge/SFT-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/Miaow-Lab/STT-Agent-SFT)
 [![Weights-RL](https://img.shields.io/badge/RL-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black)](https://huggingface.co/Miaow-Lab/STT-Agent-RL)
@@ -123,12 +123,15 @@ bash dual_agent_check/stage3_dual_agent_assessment.sh
 ### 4. STT-Agent Training
 
 **SFT:**
-```bash
-# We use LlamaFactory framework to train the base models
-# You should first prepare the LlamaFactory format data
-bash SFT/prepare_llamafactory_data.sh
+We use [LlamaFactory Framework](https://github.com/hiyouga/LlamaFactory) to train the base models. You should first prepare the LlamaFactory format data.
 
-# Then place the formatted data under the data folder in LlamaFactory and add the following content into the dataset_info.json file.
+```bash
+bash SFT/prepare_llamafactory_data.sh
+```
+
+Then place the formatted data under the data folder in LlamaFactory and add the following content into the dataset_info.json file.
+
+```bash
 "sft_refine": {
     "file_name": "sft_refine.json",
     "formatting": "alpaca",
@@ -139,21 +142,17 @@ bash SFT/prepare_llamafactory_data.sh
         "history": "history",
         "system": "system"
     }
-}
-
-# Finally, you can start SFT following the SFT/qwen3.yaml configuration
+} 
 ```
+Finally, you can start SFT following the SFT/qwen3.yaml configuration.
 
 **RL:**
-```bash
-# We use ROLL framework to start the online RL
-# We provide the configuration file in RL folder, you can follow the documentation of ROLL framework to start RL training
-```
+We use [ROLL Framework](https://github.com/alibaba/ROLL) to start the online RL. We provide the configuration file in RL folder, you can follow the documentation of ROLL framework to start RL training.
 
 ### 5. Trajectory Refinement
 
+Apply iterative trajectory refinement to raw SFT trajectories.
 ```bash
-# Apply iterative trajectory refinement to raw SFT trajectories
 python SFT/refine_train_trajectory.py
 ```
 
